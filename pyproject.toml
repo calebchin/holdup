@@ -1,0 +1,28 @@
+[project]
+name = "holdup"
+version = "0.1.0"
+description = "Tools for verifying predictive modeling in clinical research"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["typer>=0.16"]
+
+[project.scripts]
+holdup = "holdup.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13.3,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["mypy>=1.11", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
